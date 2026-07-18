@@ -13,10 +13,19 @@ const options = {
         url: 'http://localhost:5000',
         description: 'Development server',
       },
-      
     ],
+    // ⚙️ Add this components block to enable the "Authorize" button in Swagger
+    components: {
+      securitySchemes: {
+        BearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+          description: 'Enter your JWT token in the format: Bearer <token>',
+        },
+      },
+    },
   },
-  // Path to the API docs (we will write these in our route files)
   apis: ['./src/modules/**/*.js'], 
 };
 
